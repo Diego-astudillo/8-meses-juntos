@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8 Meses Contigo, Onejita 🐰💕</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Lato:wght@300;400&display=swap');
+
+  :root {
+    --rose: #e8a0b0;
+    --deep-rose: #c4607a;
+    --blush: #f9e4ec;
+    --cream: #fff8f0;
+    --lavender: #d4b8e0;
+    --deep-lavender: #8a6ba1;
+    --gold: #e8c87a;
+    --text-dark: #3a2030;
+    --text-mid: #6b3f52;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Lato', sans-serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+ 
+  .float-layer {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: petalFall linear infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes petalFall {
+    0%   { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(160deg, #fce8f3 0%, #f0e6ff 50%, #fce8f3 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 40%, rgba(232,160,176,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 60%, rgba(212,184,224,0.25) 0%, transparent 60%);
+  }
+
+  .months-badge {
+    position: relative;
+    background: linear-gradient(135deg, var(--deep-rose), var(--deep-lavender));
+    color: white;
+    border-radius: 50%;
+    width: 130px; height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 32px rgba(196,96,122,0.35);
+    animation: badgePulse 3s ease-in-out infinite;
+  }
+
+  .months-badge .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .months-badge .label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+
+  @keyframes badgePulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 32px rgba(196,96,122,0.35); }
+    50%       { transform: scale(1.06); box-shadow: 0 12px 48px rgba(196,96,122,0.5); }
+  }
+
+  .hero-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    color: var(--deep-rose);
+    line-height: 1.2;
+    text-shadow: 2px 3px 12px rgba(196,96,122,0.2);
+    animation: titleFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes titleFloat {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--deep-lavender);
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    margin-top: 0.5rem;
+  }
+
+  .date-tag {
+    margin-top: 1.2rem;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--rose);
+    border-radius: 30px;
+    padding: 0.4rem 1.4rem;
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    letter-spacing: 1px;
+  }
+
+
+  .hero-characters {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    font-size: clamp(3.5rem, 12vw, 7rem);
+  }
+
+  .char-bear { animation: bearBounce 2.2s ease-in-out infinite; }
+  .char-bunny { animation: bunnyHop 1.8s ease-in-out infinite 0.4s; }
+  .char-bear2 { animation: bearBounce 2.2s ease-in-out infinite 0.8s; }
+
+  @keyframes bearBounce {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%       { transform: translateY(-14px) rotate(3deg); }
+  }
+
+  @keyframes bunnyHop {
+    0%, 100% { transform: translateY(0) scale(1); }
+    30%       { transform: translateY(-20px) scale(1.05); }
+    60%       { transform: translateY(-8px) scale(0.98); }
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    font-size: 1.6rem;
+    animation: scrollBounce 1.5s ease-in-out infinite;
+    color: var(--deep-rose);
+  }
+
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateY(0); opacity: 0.7; }
+    50%       { transform: translateY(8px); opacity: 1; }
+  }
+
+
+  .section {
+    position: relative;
+    padding: 5rem 1.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .memory-section {
+    background: linear-gradient(135deg, #fce8f3, #f0e6ff);
+    padding: 3rem 1.5rem;
+  }
+
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 860px;
+    margin: 2rem auto 0;
+  }
+
+  .memory-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(196,96,122,0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    animation: cardReveal 0.7s ease forwards;
+  }
+
+  .memory-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(196,96,122,0.22);
+  }
+
+  @keyframes cardReveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .memory-card .icon { font-size: 2.5rem; margin-bottom: 0.7rem; }
+  .memory-card .card-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: var(--deep-rose);
+    margin-bottom: 0.4rem;
+  }
+  .memory-card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; }
+
+
+  .poem-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    padding: 2rem 0;
+  }
+
+  .poem-block {
+    position: relative;
+    background: white;
+    border-radius: 28px;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 6px 36px rgba(196,96,122,0.10);
+    border-left: 5px solid var(--rose);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .poem-block.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .poem-block:nth-child(even) {
+    border-left: none;
+    border-right: 5px solid var(--lavender);
+  }
+
+  .poem-deco {
+    position: absolute;
+    top: -18px; left: 2rem;
+    font-size: 2.2rem;
+    animation: decoSpin 6s linear infinite;
+  }
+
+  @keyframes decoSpin {
+    0%, 100% { transform: rotate(-10deg) scale(1); }
+    50%       { transform: rotate(10deg) scale(1.1); }
+  }
+
+  .poem-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--deep-lavender);
+    margin-bottom: 1rem;
+  }
+
+  .poem-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    color: var(--text-dark);
+    line-height: 2;
+  }
+
+  .poem-text strong {
+    color: var(--deep-rose);
+    font-style: normal;
+  }
+
+  .poem-characters {
+    margin-top: 1.2rem;
+    text-align: right;
+    font-size: 1.8rem;
+  }
+
+
+  .section-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    color: var(--deep-rose);
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-divider {
+    text-align: center;
+    font-size: 1.5rem;
+    letter-spacing: 8px;
+    color: var(--rose);
+    margin-bottom: 2rem;
+  }
+
+  .heartbeat-section {
+    background: var(--text-dark);
+    padding: 3rem 1.5rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .heartbeat-title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--rose);
+    font-size: clamp(1.6rem, 5vw, 2.5rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .heartbeat-svg {
+    width: 100%;
+    max-width: 700px;
+    height: 80px;
+  }
+
+  .hb-path {
+    stroke: var(--deep-rose);
+    stroke-width: 2.5;
+    fill: none;
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 2000;
+    animation: drawHB 3s ease-in-out forwards infinite;
+  }
+
+  @keyframes drawHB {
+    0%   { stroke-dashoffset: 2000; opacity: 1; }
+    70%  { stroke-dashoffset: 0; opacity: 1; }
+    90%  { opacity: 0.6; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+  }
+
+
+  .promise-section {
+    background: linear-gradient(160deg, #f0e6ff 0%, #fce8f3 100%);
+    padding: 5rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .promise-section::before {
+    content: '🐻';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.07;
+    top: 10%; left: -2%;
+    animation: ghostFloat 8s ease-in-out infinite;
+  }
+
+  .promise-section::after {
+    content: '🐰';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.07;
+    bottom: 10%; right: -2%;
+    animation: ghostFloat 8s ease-in-out infinite 4s;
+  }
+
+  @keyframes ghostFloat {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50%       { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  .promise-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    color: var(--text-mid);
+    line-height: 2;
+    max-width: 680px;
+    margin: 1.5rem auto;
+  }
+
+  .big-heart {
+    font-size: clamp(4rem, 15vw, 9rem);
+    animation: heartBeat 1.2s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    14%       { transform: scale(1.18); }
+    28%       { transform: scale(1); }
+    42%       { transform: scale(1.12); }
+    70%       { transform: scale(1); }
+  }
+
+  .sign-off {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--deep-rose);
+    margin-top: 2rem;
+  }
+
+  .running-strip {
+    background: linear-gradient(90deg, var(--blush), #f0e6ff, var(--blush));
+    padding: 1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .running-inner {
+    display: inline-block;
+    animation: runStrip 22s linear infinite;
+    font-size: 2rem;
+    letter-spacing: 0.5rem;
+  }
+
+  @keyframes runStrip {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+
+  #starsCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+
+  @media (max-width: 600px) {
+    .poem-block { padding: 2rem 1.4rem; }
+    .memory-grid { grid-template-columns: 1fr; }
+  }
+
+  /* scroll reveal utility */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  [data-reveal].visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="float-layer" id="floatLayer"></div>
+
+
+<canvas id="starsCanvas"></canvas>
+
+
+<section class="hero">
+  <div class="months-badge">
+    <span class="num">8</span>
+    <span class="label">meses</span>
+  </div>
+
+  <h1 class="hero-title">Onejita, eres<br>mi todo 🐰</h1>
+  <p class="hero-subtitle">Desde el 25 · 10 · 2025 hasta siempre</p>
+  <p class="date-tag">✨ Hoy celebramos 8 meses juntos ✨</p>
+
+  <div class="hero-characters">
+    <span class="char-bunny">🐰</span>
+    <span class="char-bear2">🐻</span>
+  </div>
+
+  <div class="scroll-hint">💕</div>
+</section>
+
+<div class="running-strip">
+  <div class="running-inner">
+    🐰 Onejita &nbsp;🐻 Amor &nbsp;💕 8 Meses &nbsp;🌸 Antenitas &nbsp;🐰 Onejita &nbsp;🐻 Amor &nbsp;💕 8 Meses &nbsp;🌸 Antenitas &nbsp;🐰 Onejita &nbsp;🐻 Amor &nbsp;💕 8 Meses &nbsp;🌸 Antenitas &nbsp;🐰 Onejita &nbsp;🐻 Amor &nbsp;💕 8 Meses &nbsp;🌸 Antenitas &nbsp;
+  </div>
+</div>
+
+
+<section class="memory-section">
+  <div class="section" style="padding-top:0;padding-bottom:0;">
+    <h2 class="section-title" data-reveal>Momentos que atesoro</h2>
+    <div class="section-divider">🐰 · 🐻 · 🌸</div>
+
+    <div class="memory-grid">
+      <div class="memory-card" style="animation-delay:0.1s">
+        <div class="icon">📡</div>
+        <div class="card-title">Antenitas</div>
+        <p>Al principio te decía antenitas. Ese apodo que nació solo, que te llenaba de ternura.</p>
+      </div>
+      <div class="memory-card" style="animation-delay:0.25s">
+        <div class="icon">💋</div>
+        <div class="card-title">Los besitos del trabajo</div>
+        <p>Cuando te miraba trabajar y nos lanzábamos besitos, ese momento se quedó grabado para siempre en mí.</p>
+      </div>
+      <div class="memory-card" style="animation-delay:0.4s">
+        <div class="icon">👀</div>
+        <div class="card-title">Cruzar miradas</div>
+        <p>Cada vez que cruzábamos miradas y alzábamos las cejas... es lo más lindo que he visto en mi vida.</p>
+      </div>
+      <div class="memory-card" style="animation-delay:0.55s">
+        <div class="icon">🌅</div>
+        <div class="card-title">Los buenos días</div>
+        <p>Nuestra eternidad que a veces se reduce a un saludo, pero ese saludo vale todo el universo.</p>
+      </div>
+      <div class="memory-card" style="animation-delay:0.7s">
+        <div class="icon">🐰</div>
+        <div class="card-title">Onejita</div>
+        <p>Ahora te digo onejita, y ese nombre te queda perfecto. Eres mi onejita de siempre.</p>
+      </div>
+      <div class="memory-card" style="animation-delay:0.85s">
+        <div class="icon">🔥</div>
+        <div class="card-title">Ya estoy ardiendo</div>
+        <p>Esto no es un simulacro. Ya estoy enamorado. Ya está ocurriendo. Y es lo más real que he sentido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="heartbeat-section">
+  <p class="heartbeat-title">❤️ Mi corazón cuando te veo ❤️</p>
+  <svg class="heartbeat-svg" viewBox="0 0 700 80" xmlns="http://www.w3.org/2000/svg">
+    <path class="hb-path" d="M0,40 L50,40 L70,10 L90,70 L110,15 L130,65 L150,40 L200,40 L220,10 L240,70 L260,15 L280,65 L300,40 L350,40 L370,10 L390,70 L410,15 L430,65 L450,40 L500,40 L520,10 L540,70 L560,15 L580,65 L600,40 L700,40"/>
+  </svg>
+</section>
+
+<section class="section" style="padding-top:4rem;">
+  <h2 class="section-title" data-reveal>Para ti, con todo mi amor</h2>
+  <div class="section-divider" data-reveal>🌸 · 💕 · 🌸</div>
+
+  <div class="poem-wrapper">
+
+    <!-- Poem 1 -->
+    <div class="poem-block" data-reveal>
+      <div class="poem-deco">🚨</div>
+      <p class="poem-label">No es un simulacro</p>
+      <p class="poem-text">
+        No estoy probando suerte contigo,<br>
+        y tampoco le estoy tanteando al amor.<br>
+        <strong>He decidido arriesgarlo todo</strong><br>
+        — eso no es un simulacro.<br><br>
+        No estoy imitando un suceso real<br>
+        para tomar medidas de seguridad...<br>
+        <strong>Ya estoy enamorado de ti.</strong><br>
+        Ya está ocurriendo. Ya estoy ardiendo.<br>
+        Ya estoy perdido en tu mirada.<br><br>
+        Así que apaga las alarmas<br>
+        <strong>y déjame entrar.</strong>
+      </p>
+      <div class="poem-characters">🐻💕🐰</div>
+    </div>
+
+    <!-- Poem 2 -->
+    <div class="poem-block" data-reveal>
+      <div class="poem-deco">🌅</div>
+      <p class="poem-label">Nuestra eternidad</p>
+      <p class="poem-text">
+        Y nuestra eternidad se reduce<br>
+        a un saludo — que sean <strong>los buenos días</strong><br>
+        mi mirada anclada en la profundidad de tus ojos.<br><br>
+        Y si nuestra eternidad se quema<br>
+        como una última calada —<br>
+        fumémosla, besémosla,<br>
+        hasta que nuestros pulmones sean dueños del aire,<br>
+        hasta que el mismo oxígeno<br>
+        <strong>sepa de nuestra existencia.</strong><br><br>
+        Y si nuestra eternidad se resume a una vida —<br>
+        <strong>vivámosla.</strong>
+      </p>
+      <div class="poem-characters">🌸🐰🌸</div>
+    </div>
+
+    <!-- Poem 3 -->
+    <div class="poem-block" data-reveal>
+      <div class="poem-deco">💫</div>
+      <p class="poem-label">Quiero hacerte el amor</p>
+      <p class="poem-text">
+        Te quiero hacer el amor más allá del sexo.<br>
+        Contar los lunares de viaje en viaje,<br>
+        besar las cicatrices con la boca llena de aguja e hilo,<br>
+        <strong>abrazar tu cuerpo fugaz un martes a las 5.</strong><br><br>
+        Te quiero hacer cosas hasta que tiembles,<br>
+        enseñar mis miedos de juguete en juguete,<br>
+        escribir versos verdes y versos rosas,<br>
+        mirar mientras te desnudas o sales de la ducha.<br><br>
+        Te quiero morder el ombligo mientras hablas por teléfono.<br>
+        <strong>Te quiero en cualquier tiempo del verbo.</strong><br>
+        Susurrarte "te Amo" sin permiso<br>
+      </p>
+      <div class="poem-characters">🐻❤️🐰</div>
+    </div>
+
+    <!-- Poem 4 -->
+    <div class="poem-block" data-reveal>
+      <div class="poem-deco">🌟</div>
+      <p class="poem-label">Por eso tú</p>
+      <p class="poem-text">
+        Por eso <strong>tú</strong><br>
+        por lo que eres cuando no hay nadie.<br><br>
+        Todo porque me sobra el mundo<br>
+        <strong>cada vez que tú sonríes.</strong><br><br>
+        Porque el plan perfecto contigo es improvisar.<br>
+        Por las veces que nos olvidamos de lo que hay fuera<br>
+        y somos el refugio.<br>
+        Por las veces que no hay nada más<br>
+        que dos — yo por ti y tú por mí.<br><br>
+        <strong>Eso es lo que cuenta.</strong><br>
+        Por tu boca.<br>
+        Por la vida — la que me das.
+      </p>
+      <div class="poem-characters">🌸💕🌸</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="running-strip">
+  <div class="running-inner">
+    💕 Te quiero &nbsp;🐰 Onejita &nbsp;🐻 Mi amor &nbsp;✨ 8 meses &nbsp;🌸 Juntos &nbsp;💕 Te quiero &nbsp;🐰 Onejita &nbsp;🐻 Mi amor &nbsp;✨ 8 meses &nbsp;🌸 Juntos &nbsp;💕 Te quiero &nbsp;🐰 Onejita &nbsp;🐻 Mi amor &nbsp;✨ 8 meses &nbsp;🌸 Juntos &nbsp;
+  </div>
+</div>
+
+
+<section class="promise-section">
+  <div class="big-heart">💕</div>
+
+  <h2 class="section-title" style="margin-top:1rem;" data-reveal>Gracias, onejita</h2>
+
+  <p class="promise-text" data-reveal>
+    Esto que siento por ti es <strong>único y maravilloso.</strong><br>
+    Gracias por tantos meses juntos.<br><br>
+    Recuerda que estaré esperando por ti,<br>
+    para vernos, para salir,<br>
+    y vivir muchos momentos juntos.
+  </p>
+
+  <div style="font-size:clamp(3rem,12vw,6rem); margin:1.5rem 0; animation: bearBounceAlt 2s ease-in-out infinite;" data-reveal>
+    💕🐻🐰💕
+  </div>
+
+  <p class="sign-off" data-reveal>Con todo mi amor,<br>siempre tuyo 💕</p>
+</section>
+
+<style>
+@keyframes bearBounceAlt {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+</style>
+
+<script>
+
+const floatLayer = document.getElementById('floatLayer');
+const symbols = ['🌸','💕','✨','🌷','💗','🌺','🐾','💖','🌼','🍀'];
+
+function spawnPetal() {
+  const el = document.createElement('span');
+  el.className = 'petal';
+  el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+  const dur = 7 + Math.random() * 10;
+  el.style.animationDuration = dur + 's';
+  el.style.animationDelay = (Math.random() * 5) + 's';
+  floatLayer.appendChild(el);
+  setTimeout(() => el.remove(), (dur + 5) * 1000);
+}
+
+setInterval(spawnPetal, 600);
+for (let i = 0; i < 18; i++) spawnPetal();
+
+
+const canvas = document.getElementById('starsCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+document.addEventListener('click', (e) => {
+  const hearts = ['💕','💗','💖','✨','🌸','🐰','🐻'];
+  for (let i = 0; i < 10; i++) {
+    particles.push({
+      x: e.clientX, y: e.clientY,
+      vx: (Math.random() - 0.5) * 6,
+      vy: (Math.random() - 0.7) * 7,
+      alpha: 1,
+      char: hearts[Math.floor(Math.random() * hearts.length)],
+      size: 16 + Math.random() * 16
+    });
+  }
+});
+
+function animParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles = particles.filter(p => p.alpha > 0.02);
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.18;
+    p.alpha -= 0.025;
+    ctx.globalAlpha = p.alpha;
+    ctx.font = p.size + 'px serif';
+    ctx.fillText(p.char, p.x, p.y);
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animParticles);
+}
+
+animParticles();
+
+const revealEls = document.querySelectorAll('[data-reveal], .poem-block');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+revealEls.forEach(el => observer.observe(el));
+
+// memory cards stagger
+const cards = document.querySelectorAll('.memory-card');
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationPlayState = 'running';
+      cardObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+cards.forEach(c => {
+  c.style.animationPlayState = 'paused';
+  cardObserver.observe(c);
+});
+</script>
+</body>
+</html>
